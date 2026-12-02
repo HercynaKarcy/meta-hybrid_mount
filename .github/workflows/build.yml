@@ -94,7 +94,7 @@ jobs:
       image: ghcr.io/hybrid-mount/meta-hybrid_mount-ci:latest
       credentials:
         username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
+        password: ${{ secrets.GHCR_PAT }}
     defaults:
       run:
         shell: bash
