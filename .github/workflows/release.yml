@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Release Hybrid Mount
+permissions:
+  contents: read
+  packages: read
 
 on:
   push:
@@ -378,15 +381,4 @@ jobs:
           cp "${{ steps.paths.outputs.zip }}" "$NOTIFY_DIR/"
           "$RUNNER_TEMP/notify-tool/hybrid-mount-notify" \
             --output "$NOTIFY_DIR" \
-            
-  name: Release
-
-permissions:
-  contents: read
-  packages: read
-
-on:
-  push:
-    tags:
-      - 'v*'
-# ... rest of your workflow
+           
