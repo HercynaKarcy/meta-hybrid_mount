@@ -379,8 +379,14 @@ jobs:
           "$RUNNER_TEMP/notify-tool/hybrid-mount-notify" \
             --output "$NOTIFY_DIR" \
             
-            permissions:
+  name: Release
+
+permissions:
   contents: read
   packages: read
-            --label "丰收 (Harvest) - ${{ github.ref_name }}" \
-            --topic-id 6
+
+on:
+  push:
+    tags:
+      - 'v*'
+# ... rest of your workflow
